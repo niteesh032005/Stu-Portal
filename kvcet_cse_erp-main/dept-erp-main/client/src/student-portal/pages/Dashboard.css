@@ -1,0 +1,130 @@
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--bg-dark);
+}
+
+.main-content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: margin-left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.content-area {
+    padding: 40px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* ── Global Attendance Warning Banner ────────────────────────── */
+.global-attendance-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    gap: 16px;
+    margin: 20px 40px 0;
+    border-radius: 16px;
+    animation: gabSlideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(8px);
+}
+
+.global-attendance-banner.warning {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(245, 158, 11, 0.05) 100%);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.global-attendance-banner.danger {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.05) 100%);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.gab-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.gab-icon {
+    flex-shrink: 0;
+}
+
+.gab-text {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.gab-text strong {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.global-attendance-banner.warning .gab-text strong {
+    color: #f59e0b;
+}
+
+.global-attendance-banner.danger .gab-text strong {
+    color: #ef4444;
+}
+
+.gab-text span {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.gab-dismiss {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.gab-dismiss:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.1);
+}
+
+@keyframes gabSlideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 95;
+}
+
+@media (max-width: 1024px) {
+    .main-content {
+        margin-left: 0;
+    }
+
+    .content-area {
+        padding: 24px;
+    }
+
+    .global-attendance-banner {
+        margin: 16px 20px 0;
+    }
+
+    .sidebar-overlay {
+        display: block;
+    }
+}

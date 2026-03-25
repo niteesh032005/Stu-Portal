@@ -1,0 +1,7 @@
+node_modules/
+.next/
+dist/
+*.log
+mongo_data/
+.DS_Store
+*.seed.js
